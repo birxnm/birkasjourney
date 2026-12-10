@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Лето 2027 · план возможностей</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Josefin+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --accent: #2f62ea;
+      --accent-display: #2557e0;
+      --accent-ink: #1d47c8;
+      --on-accent: #ffffff;
+      --bg: #ffffff;
+      --paper: #f3f6ff;
+      --paper-2: #e3eaff;
+      --line: #0f1b3d;
+      --line-soft: #d8e0f5;
+      --ink: #0f1b3d;
+      --ink-muted: #4a5578;
+      --on-ink: #ffffff;
+      --hot: #b3261e;
+      --radius: 28px;
+      --radius-sm: 16px;
+      --radius-pill: 999px;
+      --font-brush: "Caveat Brush", "Segoe Script", cursive;
+      --font-hand: "Patrick Hand", "Comic Sans MS", cursive;
+      --font: "Josefin Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --accent: #7fa2ff;
+      --accent-display: #ffffff;
+      --accent-ink: #a9c1ff;
+      --bg: #0b1530;
+      --paper: #13214a;
+      --paper-2: #1c2d5e;
+      --line: #e8eeff;
+      --line-soft: #263a70;
+      --ink: #ffffff;
+      --ink-muted: #b8c3e0;
+      --on-ink: #0b1530;
+      --hot: #ffb4ab;
+    }
+    :root[data-theme="dark"] .tone-accent { --accent: #2f62ea; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
+      font-family: var(--font);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    h1, h2, h3 { line-height: 1.1; font-weight: 700; }
+    a { color: inherit; }
+    ul, ol { list-style: none; }
+
+    .brush { font-family: var(--font-brush); font-weight: 400; line-height: 0.9; color: var(--accent-display); }
+    .hand { font-family: var(--font-hand); font-weight: 400; }
+    .caps { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; line-height: 1.8; text-transform: uppercase; }
+    .muted { color: var(--ink-muted); }
+    :focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; border-radius: 6px; }
+
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 640px) { .container { padding: 0 32px; } }
+
+    /* Header */
+    .header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1.5px solid var(--line-soft); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; font-family: var(--font-hand); font-size: 1.3rem; }
+    .header nav { display: flex; gap: 20px; }
+    .header nav a { text-decoration: none; color: var(--accent-ink); }
+    .header nav a:hover { color: var(--ink); }
+    @media (max-width: 860px) { .header nav { display: none; } }
+    .icon-btn {
+      display: inline-grid; place-items: center; width: 42px; height: 42px;
+      border: 1.5px solid var(--line); border-radius: 50%;
+      background: transparent; color: var(--ink); font-size: 1.1rem; cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+    /* Scribbles */
+    .scribble { overflow: visible; pointer-events: none; }
+    .scribble path {
+      fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round;
+      opacity: 0.85; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s ease-out;
+    }
+    .scribble.is-drawn path { stroke-dashoffset: 0; }
+
+    /* Hero */
+    .hero { position: relative; padding: 56px 0 32px; overflow-x: clip; text-align: center; }
+    .hero .eyebrow { font-family: var(--font-hand); font-size: 1.4rem; color: var(--ink-muted); }
+    .hero-title { font-size: clamp(4.6rem, 16vw, 11rem); white-space: nowrap; }
+    .hero-title span { display: inline-block; animation: write-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 60ms + 150ms); }
+    @keyframes write-in { from { opacity: 0; transform: translateY(0.3em) rotate(-6deg); } }
+    .hero-lead { max-width: 60ch; margin: 20px auto 0; }
+    .hero-scribble-a { position: absolute; left: 2%; top: 30px; width: min(150px, 22vw); }
+    .hero-scribble-b { position: absolute; right: 2%; bottom: 10px; width: min(220px, 30vw); }
+    @media (max-width: 640px) {
+      .hero { padding-top: 72px; }
+      .hero-scribble-a { top: 8px; left: 12px; width: 64px; }
+      .hero-scribble-b { width: 120px; bottom: 0; }
+    }
+    .hero-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+    .stat { padding: 14px 22px; border: 2px solid var(--line); border-radius: var(--radius-sm); min-width: 140px; }
+    .stat b { display: block; font-family: var(--font-brush); font-weight: 400; font-size: 2.6rem; line-height: 1; color: var(--accent-display); }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 2px 26px 0;
+      border: 2px solid var(--ink); border-radius: var(--radius-pill);
+      font-family: var(--font-hand); font-size: 1.25rem; text-decoration: none;
+      transition: transform 0.15s, background-color 0.15s, color 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px) rotate(-1deg); }
+    .btn-primary { background: var(--ink); color: var(--on-ink); }
+    .btn-ghost { color: var(--ink); }
+    .btn-ghost:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+    /* Sections */
+    .section { padding: 72px 0; }
+    .section-head { margin-bottom: 36px; }
+    .section-head .eyebrow { font-family: var(--font-hand); font-size: 1.3rem; color: var(--ink-muted); }
+    .section-head h2 { font-size: clamp(3.2rem, 9vw, 5.8rem); }
+    .section-underline { display: block; width: min(280px, 60%); height: 26px; margin-top: 4px; }
+    .section-intro { max-width: 62ch; margin-top: 12px; }
+
+    /* How it works */
+    .steps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); counter-reset: step; }
+    .step { position: relative; padding: 26px 24px 24px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+    .step::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; top: -18px; left: 20px; width: 40px; height: 40px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--accent); color: var(--on-accent);
+      font-family: var(--font-brush); font-size: 1.6rem; line-height: 1;
+    }
+    :root[data-theme="dark"] .step::before { background: #2f62ea; }
+    .step h3 { font-family: var(--font-hand); font-weight: 400; font-size: 1.55rem; margin: 6px 0 6px; }
+    .step p { font-size: 0.98rem; }
+
+    /* Timeline */
+    .timeline { position: relative; display: grid; gap: 14px; padding-left: 28px; border-left: 3px dashed var(--line-soft); }
+    .tl-item { position: relative; display: grid; grid-template-columns: 150px 1fr auto; gap: 8px 20px; align-items: center; padding: 16px 20px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); }
+    .tl-item::before { content: ""; position: absolute; left: -41px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border: 3px solid var(--line); border-radius: 50%; background: var(--bg); }
+    .tl-item.is-confirmed::before { background: var(--accent); border-color: var(--accent); }
+    .tl-date { font-family: var(--font-hand); font-size: 1.35rem; color: var(--accent-ink); line-height: 1.2; }
+    .tl-what b { display: block; font-size: 1.05rem; }
+    .tl-what span { font-size: 0.92rem; color: var(--ink-muted); }
+    .tl-left { font-family: var(--font-hand); font-size: 1.15rem; white-space: nowrap; padding: 2px 14px 0; border-radius: var(--radius-pill); border: 1.5px solid var(--line); }
+    .tl-left.is-hot { color: var(--hot); border-color: var(--hot); }
+    .tl-left.is-past { color: var(--ink-muted); border-color: var(--line-soft); }
+    .tl-item.is-expected { border-style: dashed; }
+    .legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 18px; font-size: 0.92rem; color: var(--ink-muted); }
+    .legend i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border: 2.5px solid var(--line); border-radius: 50%; }
+    .legend i.fill { background: var(--accent); border-color: var(--accent); }
+    @media (max-width: 700px) {
+      .tl-item { grid-template-columns: 1fr; }
+      .tl-left { justify-self: start; }
+    }
+
+    /* Cards */
+    .cards { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--paper); transition: transform 0.2s; }
+    .card:hover { transform: rotate(-0.6deg) translateY(-3px); }
+    .card h3 { font-family: var(--font-hand); font-weight: 400; font-size: 1.6rem; line-height: 1.15; }
+    .card p { font-size: 0.97rem; }
+    .card .tag { align-self: flex-start; padding: 3px 12px 1px; border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); }
+    .card .fit { font-size: 0.92rem; color: var(--accent-ink); font-weight: 600; }
+    .card a { margin-top: auto; font-family: var(--font-hand); font-size: 1.2rem; color: var(--accent-ink); }
+    .card.tone-accent { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .card.tone-accent .tag { background: var(--on-accent); color: #1d47c8; }
+    .card.tone-accent .fit, .card.tone-accent a { color: var(--on-accent); }
+
+    /* Two columns */
+    .split { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+    .panel { padding: 28px 26px; border: 2px solid var(--line); border-radius: var(--radius); }
+    .panel h3 { font-family: var(--font-brush); font-weight: 400; font-size: 2.6rem; color: var(--accent-display); margin-bottom: 14px; }
+    .panel li { padding: 12px 0; border-top: 1.5px solid var(--line-soft); }
+    .panel li:first-child { border-top: 0; padding-top: 0; }
+    .panel li b { display: block; }
+    .panel li span { font-size: 0.93rem; color: var(--ink-muted); }
+    .note { margin-top: 20px; padding: 18px 22px; border-radius: var(--radius-sm); background: var(--paper-2); font-size: 0.97rem; }
+
+    /* Swift block */
+    .swift { display: grid; gap: 24px; grid-template-columns: 7fr 5fr; align-items: start; }
+    @media (max-width: 860px) { .swift { grid-template-columns: 1fr; } }
+    .checklist li { position: relative; padding: 10px 0 10px 40px; border-bottom: 1.5px solid var(--line-soft); }
+    .checklist li::before { content: "✓"; position: absolute; left: 4px; top: 8px; font-family: var(--font-hand); font-size: 1.5rem; color: var(--accent-ink); line-height: 1.2; }
+    .checklist li.warn::before { content: "!"; color: var(--hot); left: 10px; }
+    .idea { padding: 28px 26px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); }
+    :root[data-theme="dark"] .idea { background: #2f62ea; }
+    .idea .caps { opacity: 0.9; }
+    .idea h3 { font-family: var(--font-brush); font-weight: 400; font-size: 2.8rem; line-height: 0.95; margin: 6px 0 12px; }
+
+    /* Skip list */
+    .skip { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .skip li { padding: 14px 18px; border: 1.5px dashed var(--line-soft); border-radius: var(--radius-sm); font-size: 0.95rem; }
+    .skip li b { display: block; color: var(--ink); }
+    .skip li span { color: var(--ink-muted); }
+
+    footer { padding: 48px 0 64px; border-top: 1.5px solid var(--line-soft); text-align: center; }
+    footer .brush { font-size: clamp(2.6rem, 8vw, 4rem); }
+    footer p { margin-top: 10px; color: var(--ink-muted); font-size: 0.95rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .scribble path { stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <span>Birkhanym · лето 2027</span>
+      <nav aria-label="Разделы">
+        <a href="#how">Как работает</a>
+        <a href="#timeline">Дедлайны</a>
+        <a href="#top">Топ</a>
+        <a href="#bigtech">Бигтех</a>
+        <a href="#swift">Swift</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Сменить тему">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <svg class="scribble hero-scribble-a" data-scribble="zigzag" aria-hidden="true"></svg>
+      <svg class="scribble hero-scribble-b" data-scribble="loops" aria-hidden="true"></svg>
+      <div class="container">
+        <p class="eyebrow">план возможностей между дипломом и магистратурой</p>
+        <h1 class="brush hero-title" aria-label="Лето 2027"></h1>
+        <p class="hero-lead">Диплом 30 июня, магистратура с сентября. Окно для поездок: июль и август. Здесь всё, куда подаваться, когда и зачем, а под капотом трекер, календарь и еженедельная проверка новых программ.</p>
+        <div class="hero-stats">
+          <div class="stat"><b>15</b><span class="caps">летних программ</span></div>
+          <div class="stat"><b>10</b><span class="caps">бигтех-позиций</span></div>
+          <div class="stat"><b id="next-days">—</b><span class="caps" id="next-label">дней до дедлайна</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/101RlAfe6GejIgbpaCj6IYt9-iPC4pvw4mZc3AuE19Uo/edit" target="_blank" rel="noopener">Открыть трекер</a>
+          <a class="btn btn-ghost" href="#timeline">Смотреть дедлайны</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">система</p>
+          <h2 class="brush">Как это работает</h2>
+          <svg class="scribble section-underline" data-scribble="underline" aria-hidden="true"></svg>
+          <p class="section-intro">Отбор такой: подача бесплатная, поездка оплачена полностью или почти полностью, направления IT, AI, CS, лидерство и предпринимательство. Плюс, если программа подходит под мои проекты.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <h3>Трекер</h3>
+            <p>Google Таблица с вкладками «Возможности», «Бигтех» и «Не подходит или пропущено». Статус подачи выбираю из списка, дни до дедлайна считаются сами.</p>
+          </li>
+          <li class="step">
+            <h3>Календарь</h3>
+            <p>Каждый подтверждённый дедлайн стоит в Google Календаре с напоминаниями за 14, 7 и 2 дня.</p>
+          </li>
+          <li class="step">
+            <h3>Каждый понедельник</h3>
+            <p>В 10:17 по Астане идёт проверка: новые программы, подтверждённые даты, а прошедшие уходят во вкладку «пропущено». Потом приходит короткая сводка.</p>
+          </li>
+          <li class="step">
+            <h3>Telegram и Instagram</h3>
+            <p>Следующий шаг: подключить свои каналы и сохранёнки через Chrome, чтобы находки из них тоже падали в трекер.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="timeline" style="background: var(--paper);">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">по порядку</p>
+          <h2 class="brush">Дедлайны</h2>
+          <svg class="scribble section-underline" data-scribble="underline" aria-hidden="true"></svg>
+        </div>
+        <div class="legend">
+          <span><i class="fill"></i>дата подтверждена на официальном сайте</span>
+          <span><i></i>ожидается, по прошлому году</span>
+        </div>
+        <ol class="timeline" id="timeline-list"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="top">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">в первую очередь</p>
+          <h2 class="brush">Топ под мои проекты</h2>
+          <svg class="scribble section-underline" data-scribble="underline" aria-hidden="true"></svg>
+        </div>
+        <div class="cards">
+          <article class="card tone-accent">
+            <span class="tag caps">Германия · сентябрь</span>
+            <h3>Heidelberg Laureate Forum</h3>
+            <p>Неделя с лауреатами премий Тьюринга и Абеля. Отель и питание оплачены, на перелёт есть travel grant.</p>
+            <p class="fit">Рассказать про Kazakh ASR и MEAR</p>
+            <a href="https://www.heidelberg-laureate-forum.org/young-researchers" target="_blank" rel="noopener">Дедлайн 11 февраля →</a>
+          </article>
+          <article class="card">
+            <span class="tag caps">Бразилия · конец августа</span>
+            <h3>Interspeech 2027</h3>
+            <p>Главная конференция по речи. Студентам с принятой статьёй дают travel grant ISCA.</p>
+            <p class="fit">Прямо по исследованию казахского ASR</p>
+            <a href="https://isca-speech.org/Upcoming-Interspeech" target="_blank" rel="noopener">Ждём дедлайн статей →</a>
+          </article>
+          <article class="card">
+            <span class="tag caps">Япония · август</span>
+            <h3>ACL 2027 и SIGTURK</h3>
+            <p>Крупнейшая NLP-конференция и воркшоп по тюркским языкам. Есть D&amp;I-субсидии на проезд.</p>
+            <p class="fit">Казахский NLP</p>
+            <a href="https://2027.aclweb.org/" target="_blank" rel="noopener">ARR до 4 января →</a>
+          </article>
+          <article class="card">
+            <span class="tag caps">Европа · июль</span>
+            <h3>EEML Summer School</h3>
+            <p>Летняя школа ML, открыта для всех стран. Travel grants на проезд и проживание.</p>
+            <p class="fit">Постер по казахскому ASR</p>
+            <a href="https://www.eeml.eu" target="_blank" rel="noopener">Ждём набор в марте →</a>
+          </article>
+          <article class="card">
+            <span class="tag caps">Женева · июнь</span>
+            <h3>AI for Good Impact Awards</h3>
+            <p>Награда ООН для AI-проектов с реальным эффектом. Финалисты едут на саммит.</p>
+            <p class="fit">CortexAI, ShaiNote, QazaqArt</p>
+            <a href="https://aiforgood.itu.int/ai-for-good-impact-awards" target="_blank" rel="noopener">Приём 15 янв – 31 мар →</a>
+          </article>
+          <article class="card">
+            <span class="tag caps">Япония · неделя</span>
+            <h3>MIRAI, AI Startup</h3>
+            <p>Полностью оплаченный обмен для Казахстана: AI-стартапы, лекции, визиты в компании.</p>
+            <p class="fit">CortexAI, Back2Roots</p>
+            <a href="https://www.tj.emb-japan.go.jp/itprtop_ru/11_000001_00910.html" target="_blank" rel="noopener">Набор летом →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bigtech" style="background: var(--paper);">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">google, apple, meta и другие</p>
+          <h2 class="brush">Бигтех</h2>
+          <svg class="scribble section-underline" data-scribble="underline" aria-hidden="true"></svg>
+          <p class="section-intro">Стажировки на лето 2027 почти везде уже закрыты и требуют вернуться к учёбе после стажировки. Поэтому план в две волны.</p>
+        </div>
+        <div class="split">
+          <div class="panel" style="background: var(--bg);">
+            <h3>Сейчас</h3>
+            <ul>
+              <li><b>Apple Swift Student Challenge</b><span>8–28 февраля. Лучших зовут в Apple Park на WWDC.</span></li>
+              <li><b>Microsoft Imagine Cup</b><span>До 28 февраля. Нужен стартап, зарегистрированный как юрлицо.</span></li>
+              <li><b>Google FDE Intern</b><span>Заявка готовилась в ноябре, проверить статус.</span></li>
+              <li><b>Silkway Accelerator</b><span>Astana Hub и Google for Startups, набор весной, для стартапа с клиентами.</span></li>
+              <li><b>Meta Llama Impact Grants</b><span>Следить за новым набором, подходит Back2Roots.</span></li>
+            </ul>
+          </div>
+          <div class="panel" style="background: var(--bg);">
+            <h3>В магистратуре</h3>
+            <ul>
+              <li><b>Google SWE / SRE Intern</b><span>Лето 2028. В этом цикле приём шёл с 7 сентября по 23 октября.</span></li>
+              <li><b>Meta SWE и Research Intern</b><span>В Лондоне есть команда речи Meta AI Speech.</span></li>
+              <li><b>Amazon Applied Scientist</b><span>Для студентов магистратуры по CS и ML.</span></li>
+              <li><b>JetBrains</b><span>Студенты и выпускники до года в странах с офисами, без визовой поддержки.</span></li>
+              <li><b>NVIDIA Research</b><span>Через письма руководителям лабораторий осенью 2027.</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="note"><b>30 августа 2027</b> в календаре стоит напоминание: открывается набор бигтеха на лето 2028. Приём по мере поступления, подаваться в первые дни.</p>
+      </div>
+    </section>
+
+    <section class="section" id="swift">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ближайший бигтех-шанс</p>
+          <h2 class="brush">Swift Student Challenge</h2>
+          <svg class="scribble section-underline" data-scribble="underline" aria-hidden="true"></svg>
+        </div>
+        <div class="swift">
+          <ul class="checklist">
+            <li>Только соло: групповые работы не принимают</li>
+            <li>Приложение для любой платформы Apple, проходится за 3 минуты, работает офлайн</li>
+            <li>Казахстан участвует, возраст от 13 лет</li>
+            <li>Нужно быть студенткой на момент подачи: в феврале я в AITU</li>
+            <li>Хватает бесплатного аккаунта Apple Developer</li>
+            <li>Чужой open source можно, но с указанием авторства и объяснением</li>
+            <li class="warn">Нельзя работать разработчиком на полную ставку: уточнить по стажировке</li>
+            <li class="warn">ShaiNote не подойдёт: это командный продукт</li>
+          </ul>
+          <div class="idea">
+            <span class="caps">идея</span>
+            <h3>Тренажёр казахского произношения</h3>
+            <p>Небольшое офлайн-приложение на встроенном распознавании речи Apple: слово, запись, подсветка, где звук не совпал. Связано с моим исследованием Kazakh ASR и делается одной за полтора месяца.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--paper);">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">проверено и отсеяно</p>
+          <h2 class="brush">Не подходит</h2>
+          <svg class="scribble section-underline" data-scribble="underline" aria-hidden="true"></svg>
+        </div>
+        <ul class="skip">
+          <li><b>ETH Summer Research Fellowship</b><span>Нужен выпуск в 2028 году или позже</span></li>
+          <li><b>CERN openlab</b><span>Нужно оставаться студенткой всё лето</span></li>
+          <li><b>Google Student Researcher</b><span>Нужен статус студента на всё время стажировки</span></li>
+          <li><b>ITU Gender Champions</b><span>Пропущено 15 ноября, следить за следующим набором</span></li>
+          <li><b>GovAI Summer Fellowship</b><span>Пропущено 22 ноября</span></li>
+          <li><b>DAAD Summer Courses</b><span>Пропущено 30 октября</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="brush">Не пропускать.</p>
+      <p>Обновлено 10 декабря 2026. Актуальные статусы в трекере.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      // Theme toggle
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        var dark = root.getAttribute("data-theme") === "dark";
+        if (dark) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch (e) {}
+      });
+
+      // Hero title, letter by letter
+      var title = document.querySelector(".hero-title");
+      "Лето 2027".split("").forEach(function (ch, i) {
+        var s = document.createElement("span");
+        s.textContent = ch === " " ? " " : ch;
+        s.style.setProperty("--i", i);
+        s.setAttribute("aria-hidden", "true");
+        title.appendChild(s);
+      });
+
+      // Scribbles that draw themselves when in view
+      var PATHS = {
+        zigzag: ["0 0 200 160", "M8 150 C 20 90, 30 40, 40 12 C 50 60, 58 110, 70 146 C 82 100, 92 50, 104 16 C 116 64, 124 112, 136 142 C 148 96, 160 54, 172 24 C 180 60, 186 90, 192 110"],
+        loops: ["0 0 240 120", "M6 90 C 30 20, 70 10, 60 60 C 52 100, 20 80, 44 52 C 70 22, 110 30, 100 72 C 92 104, 64 86, 88 58 C 112 30, 150 36, 142 76 C 136 104, 108 92, 130 62 C 154 32, 196 40, 186 80 C 180 104, 160 96, 176 72 C 196 44, 222 50, 234 70"],
+        underline: ["0 0 300 30", "M4 20 C 60 6, 110 26, 160 14 S 250 6, 296 16"]
+      };
+      var NS = "http://www.w3.org/2000/svg";
+      var scribbles = document.querySelectorAll("[data-scribble]");
+      scribbles.forEach(function (svg, n) {
+        var shape = PATHS[svg.getAttribute("data-scribble")];
+        svg.setAttribute("viewBox", shape[0]);
+        var id = "grain-" + n;
+        var defs = document.createElementNS(NS, "defs");
+        var filter = document.createElementNS(NS, "filter");
+        filter.setAttribute("id", id);
+        var turb = document.createElementNS(NS, "feTurbulence");
+        turb.setAttribute("type", "fractalNoise");
+        turb.setAttribute("baseFrequency", "0.8");
+        turb.setAttribute("numOctaves", "2");
+        turb.setAttribute("result", "grain");
+        var disp = document.createElementNS(NS, "feDisplacementMap");
+        disp.setAttribute("in", "SourceGraphic");
+        disp.setAttribute("in2", "grain");
+        disp.setAttribute("scale", "4");
+        filter.appendChild(turb);
+        filter.appendChild(disp);
+        defs.appendChild(filter);
+        var path = document.createElementNS(NS, "path");
+        path.setAttribute("d", shape[1]);
+        path.setAttribute("pathLength", "1");
+        path.setAttribute("filter", "url(#" + id + ")");
+        svg.appendChild(defs);
+        svg.appendChild(path);
+      });
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("is-drawn"); io.unobserve(e.target); }
+          });
+        });
+        scribbles.forEach(function (s) { io.observe(s); });
+      } else {
+        scribbles.forEach(function (s) { s.classList.add("is-drawn"); });
+      }
+
+      // Timeline with live countdown
+      var items = [
+        { date: "2026-12-17", label: "17 декабря", title: "MATS Summer 2027: открытие приёма", note: "AI safety, Беркли или Лондон, 1 июня – 20 августа", ok: true },
+        { date: "2027-01-04", label: "4 января", title: "ACL 2027: статья через ARR", note: "Только если статья по Kazakh ASR будет готова", ok: true },
+        { date: "2027-02-08", label: "начало февраля", title: "Outreachy: начальная заявка", note: "Окно около недели, $7 000 за удалённую стажировку", ok: false },
+        { date: "2027-02-11", label: "11 февраля", title: "Heidelberg Laureate Forum", note: "23:59 по Берлину, рекомендацию попросить заранее", ok: true },
+        { date: "2027-02-28", label: "8–28 февраля", title: "Apple Swift Student Challenge", note: "Соло, приложение на 3 минуты", ok: true },
+        { date: "2027-02-28", label: "28 февраля", title: "Microsoft Imagine Cup", note: "Нужен стартап-юрлицо", ok: true },
+        { date: "2027-03-25", label: "вторая половина марта", title: "Google Summer of Code", note: "Удалённо, со стипендией", ok: false },
+        { date: "2027-03-31", label: "конец марта", title: "EEML и M2L, летние школы ML", note: "Travel grants на проезд и проживание", ok: false },
+        { date: "2027-03-31", label: "31 марта", title: "AI for Good Impact Awards", note: "Финалисты едут в Женеву", ok: true },
+        { date: "2027-04-12", label: "апрель", title: "Cambridge ERA:AI Summer Fellowship", note: "Полное финансирование и стипендия", ok: false },
+        { date: "2027-07-15", label: "июнь – июль", title: "Falling Walls Lab Central Asia", note: "Победитель едет на финал в Берлин", ok: false },
+        { date: "2027-08-31", label: "31 июля – 31 августа", title: "MIRAI, AI Startup (Япония)", note: "Полностью оплаченный обмен для Казахстана", ok: false },
+        { date: "2027-08-30", label: "30 августа", title: "Набор бигтеха на лето 2028", note: "Google, Meta, Amazon: подаваться в первые дни", ok: true }
+      ];
+      var DAY = 86400000;
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      var list = document.getElementById("timeline-list");
+      var next = null;
+      items.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+      items.forEach(function (it) {
+        var d = new Date(it.date + "T00:00:00");
+        var days = Math.round((d - today) / DAY);
+        if (it.ok && days >= 0 && (next === null || days < next.days)) next = { days: days, title: it.title };
+        var li = document.createElement("li");
+        li.className = "tl-item " + (it.ok ? "is-confirmed" : "is-expected");
+        var left = days < 0 ? "прошло" : days === 0 ? "сегодня" : (it.ok ? "" : "≈ ") + days + " дн.";
+        var cls = days < 0 ? "is-past" : days <= 14 ? "is-hot" : "";
+        li.innerHTML =
+          '<div class="tl-date"></div><div class="tl-what"><b></b><span></span></div>' +
+          '<div class="tl-left ' + cls + '"></div>';
+        li.querySelector(".tl-date").textContent = it.label;
+        li.querySelector(".tl-what b").textContent = it.title;
+        li.querySelector(".tl-what span").textContent = it.note;
+        li.querySelector(".tl-left").textContent = left;
+        list.appendChild(li);
+      });
+      if (next) {
+        document.getElementById("next-days").textContent = next.days;
+        document.getElementById("next-label").textContent = "дн. до: " + next.title;
+      }
+    })();
+  </script>
+</body>
+</html>
